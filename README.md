@@ -86,3 +86,7 @@ upload **14 Jan**.
 - Implementation Guide / 实施指南: `guides/Water-Patrol_Implementation_Guide.docx`
 - Detailed Design / 详细设计: `guides/Water-Patrol_Detailed_Design.docx`
 - Proposal / 提案: `proposal/new version/GroupC_proposal_v3_new.docx`
+
+## License
+
+Released under the [MIT License](LICENSE). / 基于 MIT 许可证开源。
