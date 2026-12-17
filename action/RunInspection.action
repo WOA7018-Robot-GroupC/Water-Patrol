@@ -1,0 +1,7 @@
+# Goal: start one inspection round (empty)
+---
+# Result: round summary, e.g. "5 points, 1 alarm, 4 ok"
+string summary
+---
+# Feedback: current FSM state, e.g. "TRAVELLING"
+string current_state

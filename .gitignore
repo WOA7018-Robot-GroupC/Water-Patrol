@@ -1,0 +1,29 @@
+# catkin build artefacts
+build/
+devel/
+logs/
+.catkin_tools/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+vosk_env/
+
+# audio / data captures
+*.wav
+*.bag
+
+# evidence working files (final screenshots are committed)
+*.bak
+
+# Office lock files
+~$*
+
+# editors / OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store

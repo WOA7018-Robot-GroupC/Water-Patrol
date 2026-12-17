@@ -1,0 +1,10 @@
+{
+  "site": "mock site / 模拟站点",
+  "points": [
+    {"id": "1", "name": "pressure gauge",  "tag_id": 0, "reading": 0.62, "ok": true,  "distance_m": 1.5},
+    {"id": "2", "name": "indicator lamp",  "tag_id": 1, "reading": 0.0,  "ok": true,  "distance_m": 2.0},
+    {"id": "3", "name": "gate hoist",      "tag_id": 2, "reading": 0.0,  "ok": false, "distance_m": 2.5},
+    {"id": "4", "name": "water level",     "tag_id": 3, "reading": 0.48, "ok": true,  "distance_m": 3.0},
+    {"id": "5", "name": "valve position",  "tag_id": 4, "reading": 0.0,  "ok": true,  "distance_m": 3.5}
+  ]
+}

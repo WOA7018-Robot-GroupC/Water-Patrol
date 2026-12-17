@@ -1,0 +1,19 @@
+# Vision thresholds tuned on the 20 calibration samples ONLY (Detailed Design, Step 10).
+# The 40 evaluation samples stay untouched until Step 20.
+
+indicator:
+  hue_red_low:  [0, 10]      # red wraps around 0/180 - two ranges required
+  hue_red_high: [170, 180]
+  hue_green:    [40, 75]
+  min_sat: 90
+  min_val: 60
+  ok_rule: "red_present and green_absent"
+
+gauge:
+  blur_kernel: 5
+  min_needle_len_frac: 0.35   # needle length as fraction of dial radius
+  angle_min_deg: -120         # dial scale start, measured from 12 o'clock
+  angle_max_deg: 120          # dial scale end
+
+camera:
+  distance_m: 0.5             # keep identical in calibration AND evaluation

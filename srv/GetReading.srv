@@ -1,0 +1,5 @@
+# Platform stand-in: cross-check the camera reading (Detailed Design, Step 16)
+string point_id
+---
+float64 value
+bool ok

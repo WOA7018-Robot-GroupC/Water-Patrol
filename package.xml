@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>water_patrol</name>
+  <version>0.1.0</version>
+  <description>
+    Water-Patrol: an autonomous inspection robot with voice-and-vision
+    interaction for water utility sites (WOA7018 final project, Group C).
+  </description>
+  <maintainer email="cdkandztz@foxmail.com">Cheng Da Kang</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>rospy</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>actionlib</depend>
+  <depend>actionlib_msgs</depend>
+  <depend>cv_bridge</depend>
+  <build_depend>message_generation</build_depend>
+  <exec_depend>message_runtime</exec_depend>
+</package>

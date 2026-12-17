@@ -1,0 +1,10 @@
+# This repo is cloned into an Ubuntu VM (catkin). Force LF so that
+# launch files, msg definitions and shell scripts never carry CRLF.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.bag binary
+*.wav binary
+*.docx binary
+*.pdf binary
