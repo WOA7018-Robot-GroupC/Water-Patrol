@@ -20,5 +20,7 @@
   <depend>actionlib_msgs</depend>
   <depend>cv_bridge</depend>
   <build_depend>message_generation</build_depend>
+  <build_export_depend>message_runtime</build_export_depend>
   <exec_depend>message_runtime</exec_depend>
+  <exec_depend>usb_cam</exec_depend>
 </package>

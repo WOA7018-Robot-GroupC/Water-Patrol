@@ -1,15 +1,29 @@
 <!-- Camera + everything under the /water_patrol namespace (Detailed Design, Step 7).
      Every new node gets a <node> line here — never start nodes by hand. -->
 <launch>
+
+  <!-- Optional camera configuration -->
+  <arg name="use_camera" default="true"/>
+  <arg name="video_device" default="/dev/video0"/>
+
   <group ns="/water_patrol">
-    <node name="usb_cam" pkg="usb_cam" type="usb_cam_node" output="screen">
-      <param name="video_device" value="/dev/video0"/>
-      <param name="pixel_format" value="yuyv"/>   <!-- switch to mjpeg if the image is dark -->
-      <param name="image_width"  value="640"/>
+
+    <node if="$(arg use_camera)"
+          name="usb_cam"
+          pkg="usb_cam"
+          type="usb_cam_node"
+          output="screen">
+
+      <param name="video_device" value="$(arg video_device)"/>
+      <param name="pixel_format" value="yuyv"/>
+      <param name="image_width" value="640"/>
       <param name="image_height" value="480"/>
-      <param name="framerate"    value="30"/>
+      <param name="framerate" value="30"/>
       <param name="camera_frame_id" value="usb_cam"/>
+
     </node>
+
     <!-- TODO: add nodes as steps land (mission_manager, point_reader, ...) -->
+
   </group>
 </launch>
