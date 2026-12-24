@@ -1,0 +1,48 @@
+<!--
+  Water-Patrol Steps 15-17 add-on launch (autonomy core, Luo Jia Chi's part).
+
+  Includes the existing water_patrol.launch from Steps 1-7 (usb_cam only), so
+  the camera is never started twice.  If you already run vision_speech.launch,
+  launch THIS file with include_camera:=false; Cheng Da Kang merges both sets of
+  <node> lines into launch/full.launch in Step 19.
+
+  Run on the VM:
+      roslaunch water_patrol autonomy.launch
+      roslaunch water_patrol autonomy.launch include_camera:=false
+-->
+<launch>
+  <arg name="include_camera" default="true"/>
+  <include if="$(arg include_camera)"
+           file="$(find water_patrol)/launch/water_patrol.launch" />
+
+  <group ns="/water_patrol">
+    <!-- Step 15: FSM + mission action server + abort service -->
+    <node pkg="water_patrol" type="mission_manager.py" name="mission_manager" output="screen">
+      <param name="site_file" value="$(find water_patrol)/config/site_data.json"/>
+      <param name="travel_speed" value="0.2"/>
+      <param name="strict_arrival" value="false"/>
+      <param name="service_timeout" value="0.5"/>
+    </node>
+
+    <!-- Step 16: platform stand-in (get_reading service) -->
+    <node pkg="water_patrol" type="telemetry_bridge.py" name="telemetry_bridge" output="screen">
+      <param name="site_file" value="$(find water_patrol)/config/site_data.json"/>
+    </node>
+
+    <!-- Step 16: one alarm per round, 20 s after TRAVELLING starts -->
+    <node pkg="water_patrol" type="alarm_simulator.py" name="alarm_simulator" output="screen">
+      <param name="alarm_delay" value="20"/>
+      <param name="alarm_text" value="gate hoist stuck"/>
+      <param name="per_round" value="true"/>
+      <param name="once" value="false"/>
+    </node>
+
+    <!-- Step 17: 10 Hz kinematic base, x5 for the demo (mention in the video) -->
+    <node pkg="water_patrol" type="base_simulator.py" name="base_simulator" output="screen">
+      <param name="site_file" value="$(find water_patrol)/config/site_data.json"/>
+      <param name="time_scale" value="5"/>
+      <param name="rate" value="10"/>
+      <param name="loop" value="false"/>
+    </node>
+  </group>
+</launch>

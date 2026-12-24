@@ -39,3 +39,43 @@ Interfaces owned by Steps 8-14 for the Table 3 test matrix (Q3 evidence):
     /water_patrol/event                    topic   transcript + verb log
 
 Before adding these lines: chmod +x scripts/*.py in the repo on every VM.
+
+-----------------------------------------------------------------
+STEPS 15-17 (autonomy core) - add these <node> lines as well.
+Full launch file is launch/autonomy.launch. Do NOT include
+water_patrol.launch a second time.
+-----------------------------------------------------------------
+
+    <!-- Step 15: FSM + mission action + abort service -->
+    <node pkg="water_patrol" type="mission_manager.py" name="mission_manager" output="screen">
+      <param name="site_file" value="$(find water_patrol)/config/site_data.json"/>
+      <param name="travel_speed" value="0.2"/>
+      <param name="strict_arrival" value="false"/>
+    </node>
+    <!-- Step 16: platform stand-in -->
+    <node pkg="water_patrol" type="telemetry_bridge.py" name="telemetry_bridge" output="screen">
+      <param name="site_file" value="$(find water_patrol)/config/site_data.json"/>
+    </node>
+    <node pkg="water_patrol" type="alarm_simulator.py" name="alarm_simulator" output="screen">
+      <param name="alarm_delay" value="20"/>
+      <param name="alarm_text" value="gate hoist stuck"/>
+      <param name="per_round" value="true"/>
+      <param name="once" value="false"/>
+    </node>
+    <!-- Step 17: 10 Hz kinematic base, x5 for the demo -->
+    <node pkg="water_patrol" type="base_simulator.py" name="base_simulator" output="screen">
+      <param name="site_file" value="$(find water_patrol)/config/site_data.json"/>
+      <param name="time_scale" value="5"/>
+    </node>
+
+Interfaces owned by Steps 15-17 for the Table 3 test matrix (Q3 evidence):
+    /water_patrol/state                    topic   echo during round, every transition
+    /water_patrol/event                    topic   autonomy evidence log
+    /water_patrol/say                      topic   next / inspect / alarm / report strings
+    /water_patrol/cmd_vel                  topic   rostopic pub -r 10 ... Twist
+    /water_patrol/nav_status               topic   moving -> arrived:<id>
+    /water_patrol/get_reading              service rosservice call /water_patrol/get_reading "point_id: '1'"
+    /water_patrol/abort                    service rosservice call /water_patrol/abort
+    /water_patrol/mission                  action  three-line action client
+
+Offline self-test for the FSM: python tools/mission_fsm_selftest.py (44/44).
