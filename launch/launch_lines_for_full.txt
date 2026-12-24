@@ -1,0 +1,41 @@
+FOR Cheng Da Kang (Step 19 / launch/full.launch)
+=================================================
+
+Do NOT add a second usb_cam node. full.launch must only include the existing
+water_patrol.launch once, then add the following <node> lines inside
+<group ns="/water_patrol"> (copy of launch/vision_speech.launch):
+
+    <!-- Step 8 -->
+    <node pkg="opencv_apps" type="face_detection" name="face_detection" output="screen">
+      <remap from="image" to="usb_cam/image_raw"/>
+    </node>
+    <!-- Steps 9-10 -->
+    <node pkg="water_patrol" type="point_reader.py" name="point_reader" output="screen">
+      <param name="config_file" value="$(find water_patrol)/config/vision.yaml"/>
+    </node>
+    <!-- Step 11 -->
+    <node pkg="water_patrol" type="hand_detector.py" name="hand_detector" output="screen">
+      <param name="config_file" value="$(find water_patrol)/config/vision.yaml"/>
+    </node>
+    <!-- Step 12 -->
+    <node pkg="water_patrol" type="voice_listener.py" name="voice_listener" output="screen">
+      <param name="chunk_seconds" value="2"/>
+      <param name="energy_threshold" value="500"/>
+    </node>
+    <!-- Step 13 -->
+    <node pkg="water_patrol" type="intent_parser.py" name="intent_parser" output="screen"/>
+    <!-- Step 14 (soundplay_node is a separate node, not a library) -->
+    <node pkg="sound_play" type="soundplay_node.py" name="soundplay_node" output="screen"/>
+    <node pkg="water_patrol" type="speech_output.py" name="speech_output" output="screen"/>
+
+Interfaces owned by Steps 8-14 for the Table 3 test matrix (Q3 evidence):
+    /water_patrol/usb_cam/image_raw        topic   rqt_image_view
+    /water_patrol/face_detection/faces     topic   rostopic echo (face / no face)
+    /water_patrol/station                  topic   point camera at tag 2
+    /water_patrol/gesture                  topic   palm / fist / thumbs_up
+    /water_patrol/speech_text              topic   say "start round"
+    /water_patrol/command                  topic   verb=start, target=''
+    /water_patrol/say                      topic   rostopic pub ... "data: 'hello'"
+    /water_patrol/event                    topic   transcript + verb log
+
+Before adding these lines: chmod +x scripts/*.py in the repo on every VM.

@@ -46,11 +46,11 @@ catkin_package(
 )
 
 catkin_install_python(PROGRAMS
-  # scripts/point_reader.py
-  # scripts/hand_detector.py
-  # scripts/voice_listener.py
-  # scripts/intent_parser.py
-  # scripts/speech_output.py
+  scripts/point_reader.py
+  scripts/hand_detector.py
+  scripts/voice_listener.py
+  scripts/intent_parser.py
+  scripts/speech_output.py
   # scripts/mission_manager.py
   # scripts/base_simulator.py
   # scripts/telemetry_bridge.py
