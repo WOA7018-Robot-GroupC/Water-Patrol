@@ -1,0 +1,48 @@
+<!--
+  Water-Patrol Steps 8-14 add-on launch (Zhu Xingyu / zxy).
+
+  It INCLUDES the existing water_patrol.launch from Steps 1-7 (usb_cam only),
+  so the camera is never started twice. Do not overwrite Luo Jia Chi's file.
+  Cheng Da Kang will import this (or copy the <node> lines below) into
+  launch/full.launch in Step 19.
+
+  Run on the VM:
+      roslaunch water_patrol vision_speech.launch
+-->
+<launch>
+  <!-- Steps 1-7: the existing camera launch, unchanged -->
+  <include file="$(find water_patrol)/launch/water_patrol.launch" />
+
+  <group ns="/water_patrol">
+    <!-- Step 8: Haar face detection (opencv_apps, no training needed) -->
+    <node pkg="opencv_apps" type="face_detection" name="face_detection" output="screen">
+      <remap from="image" to="usb_cam/image_raw"/>
+    </node>
+
+    <!-- Step 9 + 10: ArUco tags, indicator colour, gauge needle -->
+    <node pkg="water_patrol" type="point_reader.py" name="point_reader" output="screen">
+      <param name="config_file" value="$(find water_patrol)/config/vision.yaml"/>
+    </node>
+
+    <!-- Step 11: palm / fist / thumbs_up -->
+    <node pkg="water_patrol" type="hand_detector.py" name="hand_detector" output="screen">
+      <param name="config_file" value="$(find water_patrol)/config/vision.yaml"/>
+    </node>
+
+    <!-- Step 12: Vosk offline STT (Py2 listener -> Py3 helper) -->
+    <node pkg="water_patrol" type="voice_listener.py" name="voice_listener" output="screen">
+      <param name="chunk_seconds" value="2"/>
+      <param name="energy_threshold" value="500"/>
+      <!-- optional push-to-talk: only record while this file exists
+      <param name="ptt_file" value="/tmp/water_patrol_ptt"/>
+      -->
+    </node>
+
+    <!-- Step 13: transcript -> Command -->
+    <node pkg="water_patrol" type="intent_parser.py" name="intent_parser" output="screen"/>
+
+    <!-- Step 14: TTS (soundplay_node is a separate node, not a library) -->
+    <node pkg="sound_play" type="soundplay_node.py" name="soundplay_node" output="screen"/>
+    <node pkg="water_patrol" type="speech_output.py" name="speech_output" output="screen"/>
+  </group>
+</launch>

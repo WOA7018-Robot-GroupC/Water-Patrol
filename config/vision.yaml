@@ -14,6 +14,28 @@ gauge:
   min_needle_len_frac: 0.35   # needle length as fraction of dial radius
   angle_min_deg: -120         # dial scale start, measured from 12 o'clock
   angle_max_deg: 120          # dial scale end
+  gauge_ids: [1]              # tag ids that get a numeric gauge reading
 
 camera:
   distance_m: 0.5             # keep identical in calibration AND evaluation
+
+# --- Steps 9/10/11 added by zxy (existing fields above stay untouched) ---
+point_reader:
+  aruco_dictionary: DICT_4X4_50
+  tag_ids: [0, 1, 2, 3, 4]
+  debounce_frames: 3          # same id in N consecutive frames before publishing
+  roi_expand: 1.8             # ROI half-size = marker side * factor
+  roi_dx: 0.0
+  roi_dy: 0.0
+
+hand_detector:
+  skin_low: [0, 30, 60]       # calibrate with YOUR hand under demo lighting
+  skin_high: [25, 170, 255]
+  min_area: 5000
+  debounce_frames: 5          # 5 consecutive frames before publishing
+  reset_frames: 10
+  defect_depth: 800
+  fist_defects_max: 1
+  palm_defects_min: 2
+  palm_defects_max: 4
+  area_ratio_fist: 0.80
